@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My First Website</title>
+
+<style>
+:root {
+  --orange: #f97316;
+  --dark: #172033;
+  --muted: #64748b;
+  --bg: #fffaf5;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+/* Navigation */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 6%;
+  background: var(--white);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 17px;
+  font-weight: bold;
+}
+
+.theme-btn {
+  background: #f1f5f9;
+  color: var(--dark);
+}
+
+/* Hero */
+.hero {
+  max-width: 1150px;
+  margin: auto;
+  padding: 85px 25px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.tag {
+  color: #c2410c;
+  background: #ffedd5;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 65px);
+  line-height: 1.1;
+  margin: 22px 0;
+}
+
+h1 span {
+  color: var(--orange);
+}
+
+.description {
+  color: var(--muted);
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.primary-btn {
+  background: var(--orange);
+  color: white;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: #ea580c;
+  transform: translateY(-3px);
+}
+
+/* Analytics card */
+.card {
+  background: var(--white);
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 15px 40px #17203312;
+}
+
+.card h2 {
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.chart {
+  height: 130px;
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  padding: 15px;
+  margin-top: 25px;
+  background: #fff7ed;
+  border-radius: 15px;
+}
+
+.bar {
+  flex: 1;
+  background: linear-gradient(#fb923c, #f97316);
+  border-radius: 6px 6px 0 0;
+  animation: grow .8s ease both;
+}
+
+.bar:nth-child(1) { height: 35%; }
+.bar:nth-child(2) { height: 55%; }
+.bar:nth-child(3) { height: 45%; }
+.bar:nth-child(4) { height: 75%; }
+.bar:nth-child(5) { height: 95%; }
+
+@keyframes grow {
+  from { transform: scaleY(.1); }
+  to { transform: scaleY(1); }
+}
+
+/* Features */
+.features {
+  background: var(--white);
+  padding: 65px 25px;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.heading p {
+  color: var(--muted);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature {
+  padding: 25px;
+  border: 1px solid #e5e7eb;
+  border-radius: 17px;
+  background: var(--bg);
+}
+
+.feature h3 {
+  margin: 12px 0 5px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.icon {
+  font-size: 25px;
+  color: var(--orange);
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+}
+
+/* Toast message */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--dark);
+  color: white;
+  padding: 13px 18px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .3s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dark theme */
+body.dark {
+  --dark: #f8fafc;
+  --muted: #aab4c4;
+  --bg: #0d1320;
+  --white: #151c2a;
+}
+
+body.dark header,
+body.dark .card,
+body.dark .feature {
+  background: var(--white);
+}
+
+body.dark .theme-btn {
+  background: #293447;
+  color: white;
+}
+
+/* Mobile responsive */
+@media(max-width: 740px) {
+  header {
+    padding: 13px 18px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 55px 22px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .heading h2 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <span>W</span> My Website
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button class="theme-btn" id="themeBtn">
+    🌙 Theme
+  </button>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+  <div>
+    <span class="tag">HTML · CSS · JAVASCRIPT</span>
+
+    <h1>
+      Build your ideas.
+      <br>
+      <span>Make them real.</span>
+    </h1>
+
+    <p class="description">
+      A simple responsive website built with HTML,
+      CSS and JavaScript. Start with an idea and
+      bring it to life with code.
+    </p>
+
+    <button class="primary-btn" id="helloBtn">
+      Click to say hello →
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Your ideas, in progress</h2>
+    <p>A little code can bring a big idea to life.</p>
+
+    <div class="chart">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="features" id="features">
+
+  <div class="container">
+
+    <div class="heading">
+      <h2>Everything starts with an idea</h2>
+      <p>Three simple building blocks power this page.</p>
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature">
+        <div class="icon">⌘</div>
+        <h3>HTML</h3>
+        <p>Creates the structure and content of a website.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">✦</div>
+        <h3>CSS</h3>
+        <p>Controls colors, layouts, spacing and design.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">⚡</div>
+        <h3>JavaScript</h3>
+        <p>Makes buttons and website interactions work.</p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer id="contact">
+  Made with HTML, CSS and JavaScript ·
+  <span id="year"></span>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const helloBtn = document.getElementById("helloBtn");
+const themeBtn = document.getElementById("themeBtn");
+const toast = document.getElementById("toast");
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// Hello button
+helloBtn.addEventListener("click", function() {
+  toast.textContent =
+    "Hello! Your JavaScript is working! 🎉";
+
+  toast.classList.add("show");
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(function() {
+    toast.classList.remove("show");
+  }, 2500);
+});
+
+// Dark mode button
+themeBtn.addEventListener("click", function() {
+  document.body.classList.toggle("dark");
+
+  const isDark =
+    document.body.classList.contains("dark");
+
+  themeBtn.textContent =
+    isDark ? "☀️ Theme" : "🌙 Theme";
+});
+</script>
+
+</body>
+</html>
